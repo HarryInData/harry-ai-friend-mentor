@@ -2,29 +2,15 @@
 
 A Streamlit conversational assistant project that uses the Groq API and includes voice input/output code.
 
-## Requirements
+## Security status
 
-- Python 3.8 or newer
-- Packages listed in `requirements.txt`
-- A Groq API key stored in the `GROQ_API_KEY` environment variable
+This project is temporarily not ready to run. The current source has not yet been updated to load its Groq API key from an environment variable. The repository owner must revoke or rotate the exposed key, then remove the embedded value from the source and switch the app to environment-variable-only configuration.
 
-Do not put API keys in source files or commit them to Git.
+Do not run the app or reuse the existing credential until that remediation is complete. No credential is included in this README.
 
-## Run locally
+## Project files
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-export GROQ_API_KEY="your-key"
-streamlit run HarryAi.py
-```
+- `HarryAi.py` — Streamlit application entry point.
+- `requirements.txt` — Python package dependencies.
 
-On Windows PowerShell, set the key for the current session with:
-
-```powershell
-$env:GROQ_API_KEY = "your-key"
-streamlit run HarryAi.py
-```
-
-The application cannot start without `GROQ_API_KEY`. This repository has not been verified for deployment or for any performance or user-count claims.
+After the security remediation, the run instructions should be updated to match the verified environment-variable configuration. This repository has not been verified for deployment or for performance or user-count claims.
