@@ -5,9 +5,11 @@ import speech_recognition as sr
 import requests
 from datetime import datetime
 import json
+import os
 
 # Initialize Groq Client
-client = Groq(api_key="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")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
 
 # Initialize Text-to-Speech
 engine = pyttsx3.init()
@@ -46,7 +48,9 @@ def search_internet(query):
         return False
 
 def get_ai_response(user_message, context=""):
-    """Get intelligent response from Groq AI with context awareness"""
+    """Get intelligent response from Groq AI with context awareness."""
+    if client is None:
+        return "Groq is not configured. Set the GROQ_API_KEY environment variable and restart the app."
     try:
         system_prompt = f"""
 You are an advanced AI Assistant named {st.session_state.get('bot_name', 'JARVIS')}.
